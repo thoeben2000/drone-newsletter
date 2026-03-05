@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autonomous Drone Daily - {{ date }}</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f0f4f8;
+      color: #1a1a2e;
+    }
+    .wrapper { max-width: 680px; margin: 0 auto; background: #fff; }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #0d1b2a 0%, #1b4332 100%);
+      color: #fff;
+      padding: 36px 32px;
+      text-align: center;
+    }
+    .header .label {
+      font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+      color: #74c69d; margin-bottom: 8px;
+    }
+    .header h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; }
+    .header .date { font-size: 14px; color: #adb5bd; margin-top: 6px; }
+    .header .count {
+      display: inline-block; margin-top: 14px; padding: 4px 12px;
+      background: rgba(255,255,255,0.1); border-radius: 20px;
+      font-size: 12px; color: #74c69d;
+    }
+
+    /* Section headers */
+    .section-header {
+      padding: 18px 32px 10px;
+      border-top: 3px solid #e9ecef;
+    }
+    .section-header h2 {
+      font-size: 13px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 2px; color: #6c757d;
+    }
+    .section-header .icon { margin-right: 6px; }
+
+    /* Items */
+    .item {
+      padding: 14px 32px;
+      border-bottom: 1px solid #f1f3f5;
+    }
+    .item:last-child { border-bottom: none; }
+    .item .source-tag {
+      display: inline-block; font-size: 10px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1px;
+      padding: 2px 7px; border-radius: 3px; margin-bottom: 5px;
+    }
+    .tag-twitter  { background: #e8f4fd; color: #0077b5; }
+    .tag-news     { background: #fff3cd; color: #856404; }
+    .tag-company  { background: #d1e7dd; color: #0a3622; }
+    .tag-company-news { background: #e2d9f3; color: #4a0d8f; }
+
+    .item h3 {
+      font-size: 15px; font-weight: 600; line-height: 1.4;
+      margin-bottom: 4px;
+    }
+    .item h3 a { color: #0d1b2a; text-decoration: none; }
+    .item h3 a:hover { color: #1b4332; text-decoration: underline; }
+    .item p { font-size: 13px; color: #6c757d; line-height: 1.5; }
+    .item .meta { font-size: 11px; color: #adb5bd; margin-top: 4px; }
+
+    /* No items */
+    .empty { padding: 16px 32px; font-size: 13px; color: #adb5bd; font-style: italic; }
+
+    /* Footer */
+    .footer {
+      background: #0d1b2a; color: #6c757d;
+      text-align: center; padding: 24px 32px;
+      font-size: 12px; line-height: 1.6;
+    }
+    .footer a { color: #74c69d; text-decoration: none; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="label">Daily Intelligence Briefing</div>
+    <h1>Autonomous Drone Daily</h1>
+    <div class="date">{{ date }}</div>
+    <div class="count">{{ total }} updates collected today</div>
+  </div>
+
+  <!-- Twitter / X Section -->
+  <div class="section-header">
+    <h2><span class="icon">X</span> Twitter / X — Top Drone Accounts</h2>
+  </div>
+  {% if twitter_items %}
+    {% for item in twitter_items %}
+    <div class="item">
+      <span class="source-tag tag-twitter">{{ item.source }}</span>
+      <h3><a href="{{ item.url }}" target="_blank">{{ item.title }}</a></h3>
+      {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
+      <div class="meta">{{ item.date.strftime('%H:%M UTC') }}</div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty">No recent tweets found (Nitter may be unavailable — see setup notes).</div>
+  {% endif %}
+
+  <!-- Industry News Section -->
+  <div class="section-header">
+    <h2><span class="icon">&#128240;</span> Industry News — Top Publications</h2>
+  </div>
+  {% if news_items %}
+    {% for item in news_items %}
+    <div class="item">
+      <span class="source-tag tag-news">{{ item.source }}</span>
+      <h3><a href="{{ item.url }}" target="_blank">{{ item.title }}</a></h3>
+      {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
+      <div class="meta">{{ item.date.strftime('%H:%M UTC') }}</div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty">No recent news articles found.</div>
+  {% endif %}
+
+  <!-- Company News Section -->
+  <div class="section-header">
+    <h2><span class="icon">&#127970;</span> Company News — Top 20 Companies</h2>
+  </div>
+  {% if company_news_items %}
+    {% for item in company_news_items %}
+    <div class="item">
+      <span class="source-tag tag-company-news">{{ item.source }}</span>
+      <h3><a href="{{ item.url }}" target="_blank">{{ item.title }}</a></h3>
+      {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
+      <div class="meta">{{ item.date.strftime('%H:%M UTC') }}</div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty">No company news found today.</div>
+  {% endif %}
+
+  <!-- Company Websites Section -->
+  <div class="section-header">
+    <h2><span class="icon">&#128279;</span> Direct from Company Websites</h2>
+  </div>
+  {% if company_site_items %}
+    {% for item in company_site_items %}
+    <div class="item">
+      <span class="source-tag tag-company">{{ item.source }}</span>
+      <h3><a href="{{ item.url }}" target="_blank">{{ item.title }}</a></h3>
+      {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty">No items scraped from company websites today.</div>
+  {% endif %}
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>Autonomous Drone Daily &mdash; {{ date }}</p>
+    <p>Sources: DroneDJ, DroneLife, Commercial UAV News, sUAS News, Unmanned Airspace, and direct company feeds.</p>
+    <p style="margin-top:8px;">
+      Twitter data via Nitter RSS &bull;
+      Company news via Google News RSS &bull;
+      Website data via direct scraping
+    </p>
+  </div>
+
+</div>
+</body>
+</html>
